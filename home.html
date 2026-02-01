@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập - Đăng ký | Tết 2026</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #c70000, #ffcc00);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            color: #c70000;
+            margin-bottom: 10px;
+        }
+
+        .tet-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #ffcc00;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #e6b800;
+        }
+
+        .switch {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .switch span {
+            color: #c70000;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .register {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="login">
+        <div class="tet-icon">🧧🌸</div>
+        <h2>Đăng nhập ngày Tết</h2>
+        <input type="text" placeholder="Tên đăng nhập">
+        <input type="password" placeholder="Mật khẩu">
+        <button>Đăng nhập</button>
+        <div class="switch">
+            Chưa có tài khoản?
+            <span onclick="showRegister()">Đăng ký ngay</span>
+        </div>
+    </div>
+
+    <div class="register">
+        <div class="tet-icon">🎉🍑</div>
+        <h2>Đăng ký đầu xuân</h2>
+        <input type="text" placeholder="Tên đăng nhập">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Mật khẩu">
+        <button>Đăng ký</button>
+        <div class="switch">
+            Đã có tài khoản?
+            <span onclick="showLogin()">Đăng nhập</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showRegister() {
+        document.querySelector('.login').style.display = 'none';
+        document.querySelector('.register').style.display = 'block';
+    }
+
+    function showLogin() {
+        document.querySelector('.register').style.display = 'none';
+        document.querySelector('.login').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
