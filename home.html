@@ -1,117 +1,198 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <title>Đăng nhập - Đăng ký | Tết 2026</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #c70000, #ffcc00);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng nhập | Tour Đà Lạt</title>
 
-        .container {
-            background: white;
-            width: 350px;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            text-align: center;
-        }
+<style>
+*{
+    box-sizing:border-box;
+}
 
-        h2 {
-            color: #c70000;
-            margin-bottom: 10px;
-        }
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
 
-        .tet-icon {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
+.container{
+    width:100%;
+    max-width:380px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    text-align:center;
+    animation:fadeIn .4s ease;
+}
 
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-        }
+h2{
+    margin:10px 0 20px;
+    color:#2c5364;
+}
 
-        button {
-            width: 100%;
-            padding: 10px;
-            background: #ffcc00;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-        }
+.icon{
+    font-size:42px;
+}
 
-        button:hover {
-            background: #e6b800;
-        }
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
 
-        .switch {
-            margin-top: 15px;
-            font-size: 14px;
-        }
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+    background:#2c5364;
+    color:white;
+    transition:.2s;
+}
 
-        .switch span {
-            color: #c70000;
-            cursor: pointer;
-            font-weight: bold;
-        }
+button:hover{
+    background:#203a43;
+}
 
-        .register {
-            display: none;
-        }
-    </style>
+.switch{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.switch span{
+    color:#2c5364;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+.logout{
+    background:#c0392b;
+}
+
+.logout:hover{
+    background:#922b21;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(15px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
 </head>
 <body>
 
 <div class="container">
-    <div class="login">
-        <div class="tet-icon">🧧🌸</div>
-        <h2>Đăng nhập ngày Tết</h2>
-        <input type="text" placeholder="Tên đăng nhập">
-        <input type="password" placeholder="Mật khẩu">
-        <button>Đăng nhập</button>
-        <div class="switch">
-            Chưa có tài khoản?
-            <span onclick="showRegister()">Đăng ký ngay</span>
-        </div>
-    </div>
 
-    <div class="register">
-        <div class="tet-icon">🎉🍑</div>
-        <h2>Đăng ký đầu xuân</h2>
-        <input type="text" placeholder="Tên đăng nhập">
-        <input type="email" placeholder="Email">
-        <input type="password" placeholder="Mật khẩu">
-        <button>Đăng ký</button>
-        <div class="switch">
-            Đã có tài khoản?
-            <span onclick="showLogin()">Đăng nhập</span>
-        </div>
+<!-- LOGIN -->
+<div id="loginBox">
+    <div class="icon">🌲🏔</div>
+    <h2>Đăng nhập Tour Đà Lạt</h2>
+    <input type="text" id="loginUser" placeholder="Tên đăng nhập">
+    <input type="password" id="loginPass" placeholder="Mật khẩu">
+    <button onclick="login()">Đăng nhập</button>
+    <div class="switch">
+        Chưa có tài khoản?
+        <span onclick="showRegister()">Đăng ký</span>
     </div>
 </div>
 
+<!-- REGISTER -->
+<div id="registerBox" class="hidden">
+    <div class="icon">☁️🌄</div>
+    <h2>Tạo tài khoản</h2>
+    <input type="text" id="regUser" placeholder="Tên đăng nhập">
+    <input type="email" id="regEmail" placeholder="Email">
+    <input type="password" id="regPass" placeholder="Mật khẩu">
+    <button onclick="register()">Đăng ký</button>
+    <div class="switch">
+        Đã có tài khoản?
+        <span onclick="showLogin()">Đăng nhập</span>
+    </div>
+</div>
+
+
+</div>
+
 <script>
-    function showRegister() {
-        document.querySelector('.login').style.display = 'none';
-        document.querySelector('.register').style.display = 'block';
+
+function showRegister(){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("registerBox").classList.remove("hidden");
+}
+
+function showLogin(){
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+}
+
+function register(){
+    const user=document.getElementById("regUser").value.trim();
+    const email=document.getElementById("regEmail").value.trim();
+    const pass=document.getElementById("regPass").value.trim();
+
+    if(!user || !email || !pass){
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
     }
 
-    function showLogin() {
-        document.querySelector('.register').style.display = 'none';
-        document.querySelector('.login').style.display = 'block';
+    const account={username:user,email:email,password:pass};
+    localStorage.setItem("dalatAccount",JSON.stringify(account));
+    alert("Đăng ký thành công!");
+    showLogin();
+}
+
+function login(){
+    const user=document.getElementById("loginUser").value.trim();
+    const pass=document.getElementById("loginPass").value.trim();
+
+    const stored=JSON.parse(localStorage.getItem("dalatAccount"));
+
+    if(!stored){
+        alert("Chưa có tài khoản!");
+        return;
     }
+
+    if(user===stored.username && pass===stored.password){
+        localStorage.setItem("dalatLoggedIn","true");
+        window.location.href = "index.html";
+    }else{
+        alert("Sai tài khoản hoặc mật khẩu!");
+    }
+}
+
+function showWelcome(name){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("welcomeBox").classList.remove("hidden");
+    document.getElementById("welcomeText").innerText="Xin chào, "+name+"!";
+}
+
+function logout(){
+    localStorage.removeItem("dalatLoggedIn");
+    document.getElementById("welcomeBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+}
+
+window.onload=function(){
+    const logged=localStorage.getItem("dalatLoggedIn");
+    const stored=JSON.parse(localStorage.getItem("dalatAccount"));
+
+}
+
 </script>
 
 </body>

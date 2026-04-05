@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đặt Tour Thác Datanla</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f4f4;
+}
+
+header{
+background:#2c7a7b;
+color:white;
+padding:15px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.container{
+width:900px;
+margin:auto;
+margin-top:30px;
+display:flex;
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.info{
+padding:20px;
+}
+
+.price{
+color:#e63946;
+font-size:22px;
+font-weight:bold;
+}
+
+.booking{
+padding:20px;
+}
+
+.booking input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+box-sizing:border-box;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#2e8b57;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1f6e45;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🌲 Tour Đà Lạt</h2>
+<nav>
+<a href="index.html">Trang chủ</a>
+<a href="menu.html">Tour</a>
+<a href="lienhe.html">Liên hệ</a>
+<a href="giohang.html">Giỏ hàng</a>
+<a href="weather.html">Thời tiết</a>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="card" style="flex:1">
+
+<img src="https://owa.bestprice.vn/images/destinations/uploads/thac-datanla-5f75817898c0b.jpg">
+
+<div class="info">
+
+<h2>Khám phá Thác Datanla</h2>
+
+<p>
+Thác Datanla là một trong những thác nước đẹp nhất Đà Lạt.
+Du khách có thể trải nghiệm:
+</p>
+
+<ul>
+<li>🎢 Máng trượt Alpine Coaster</li>
+<li>🏞️ Check-in thác nước</li>
+<li>🌲 Khám phá rừng thông</li>
+</ul>
+
+<p class="price">Giá tour: 790.000đ / người</p>
+
+</div>
+</div>
+
+<div class="card" style="flex:1">
+
+<div class="booking">
+
+<h2>Đặt Tour</h2>
+
+<input type="text" id="name" placeholder="Tên của bạn">
+
+<input type="number" id="people" placeholder="Số người">
+
+<label>📅 Chọn ngày đi</label>
+<input type="date" id="date">
+<label>📅 Chọn ngày về</label>
+<input type="date" id="returnDate">
+<button onclick="addToCart('Thác Datanla', 790000)">Đặt Vé</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function bookTour(){
+
+let name=document.getElementById("name").value
+let people=document.getElementById("people").value
+let date=document.getElementById("date").value
+
+if(name=="" || people=="" || date==""){
+alert("Vui lòng nhập đầy đủ thông tin!")
+return
+}
+
+let booking={
+name:name,
+people:people,
+date:date,
+tour:"Thác Datanla"
+}
+
+localStorage.setItem("booking",JSON.stringify(booking))
+
+alert("Đặt tour thành công!\nNgày đi: "+date)
+
+}
+
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let tour = {
+        name: name,
+        price: price
+    };
+
+    cart.push(tour);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("Đã thêm vào giỏ hàng!");
+}
+
+</script>
+
+</body>
+</html>

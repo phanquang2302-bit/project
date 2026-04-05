@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thời tiết</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+}
+
+/* HEADER */
+header{
+    background:#2c7a7b;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* MAIN */
+.main{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:60px;
+}
+
+/* CARD */
+.card{
+    width:100%;
+    max-width:420px;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+}
+
+/* TEMP */
+.temp{
+    font-size:48px;
+    font-weight:bold;
+}
+
+/* ICON */
+.weather-icon{
+    width:100px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h2>🌦️ Thời tiết</h2>
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="menu.html">Tour</a>
+        <a href="lienhe.html">Liên hệ</a>
+        <a href="giohang.html">Giỏ hàng</a>
+        <a href="weather.html">Thời tiết</a>
+    </nav>
+</header>
+
+<!-- MAIN -->
+<div class="main">
+<div class="card shadow">
+
+<h3>🌦️ Xem thời tiết</h3>
+
+<input type="text" id="city" class="form-control mt-3" placeholder="Nhập thành phố...">
+
+<button class="btn btn-primary mt-3 w-100" onclick="getWeather()">Tìm kiếm</button>
+
+<button class="btn btn-success mt-2 w-100" onclick="getLocationWeather()">📍 Dùng vị trí</button>
+
+<div id="result" class="mt-4"></div>
+
+</div>
+</div>
+
+<script>
+
+// 🔑 API KEY
+const API_KEY = "5baf06f13810d7269404c3feed543f4d";
+
+// 🔍 Tìm theo thành phố
+function getWeather(){
+    let city = document.getElementById("city").value.trim();
+
+    if(!city){
+        alert("Nhập thành phố đi 😆");
+        return;
+    }
+
+    let url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric&lang=vi`;
+
+    fetch(url)
+    .then(res => res.json())
+    .then(data => showWeather(data));
+}
+
+// 📍 Theo vị trí
+function getLocationWeather(){
+    navigator.geolocation.getCurrentPosition(
+        position => {
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+
+            let url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric&lang=vi`;
+
+            fetch(url)
+            .then(res => res.json())
+            .then(data => showWeather(data));
+        },
+        error => {
+            alert("Bạn chưa cho phép định vị 😢");
+        }
+    );
+}
+
+// 🌤️ Hiển thị dữ liệu
+function showWeather(data){
+
+    if(data.cod !== 200){
+        document.getElementById("result").innerHTML = "❌ Không tìm thấy!";
+        return;
+    }
+
+    let icon = data.weather[0].icon;
+    let iconUrl = `https://openweathermap.org/img/wn/${icon}@2x.png`;
+
+    let html = `
+        <h4>${data.name}</h4>
+        <img src="${iconUrl}" class="weather-icon">
+        <div class="temp">${Math.round(data.main.temp)}°C</div>
+        <p>${data.weather[0].description}</p>
+        <p>💧 Độ ẩm: ${data.main.humidity}%</p>
+        <p>🌬️ Gió: ${data.wind.speed} m/s</p>
+    `;
+
+    document.getElementById("result").innerHTML = html;
+}
+
+// ⌨️ Enter để tìm
+document.getElementById("city").addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        getWeather();
+    }
+});
+
+// 🚀 Auto load theo vị trí khi mở trang
+window.onload = function(){
+    getLocationWeather();
+}
+
+</script>
+
+</body>
+</html>
